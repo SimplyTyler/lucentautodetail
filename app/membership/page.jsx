@@ -13,7 +13,7 @@ export default async function MembershipPage({ searchParams }) {
 
   return (
     <main className="lightPage">
-      <SiteHeader tone="light" />
+      <SiteHeader />
       <section className="membershipHero">
         <Link className="backLink" href="/"><ArrowLeft size={16} /> Back to Lucent</Link>
         <span className="kicker">Build a membership</span>

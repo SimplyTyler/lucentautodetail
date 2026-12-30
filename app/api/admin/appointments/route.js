@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { authorizeAdminRequest } from "../../../../lib/admin";
+import { appointmentById } from "../../../../lib/admin-data";
 import { hasDatabase, query } from "../../../../lib/db";
 import { normalizeVisitInput } from "../../../../lib/visits";
 
@@ -11,18 +12,6 @@ function adminFields(body) {
     admin_notes: String(body.adminNotes || "").trim().slice(0, 2000) || null,
     assigned_detailer: String(body.assignedDetailer || "").trim().slice(0, 100) || null
   };
-}
-
-async function appointmentById(id) {
-  const result = await query(
-    `SELECT sr.*, u.name AS customer_name, u.email AS customer_email, v.make, v.model, v.nickname
-     FROM service_requests sr
-     JOIN users u ON u.id = sr.user_id
-     LEFT JOIN vehicles v ON v.id = sr.vehicle_id
-     WHERE sr.id = $1`,
-    [id]
-  );
-  return result.rows[0];
 }
 
 export async function POST(request) {
@@ -56,6 +45,9 @@ export async function POST(request) {
     );
     return NextResponse.json({ appointment: await appointmentById(appointment.id) }, { status: 201 });
   } catch (error) {
+    if (error.constraint === "service_window_reserved") {
+      return NextResponse.json({ error: "That arrival window has been taken. Choose another date or time." }, { status: 409 });
+    }
     console.error("Admin appointment creation failed", error);
     return NextResponse.json({ error: "Appointment could not be created." }, { status: 500 });
   }

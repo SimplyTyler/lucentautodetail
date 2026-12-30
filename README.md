@@ -4,7 +4,8 @@ Full-stack Next.js membership and CRM platform for recurring auto detailing. It 
 
 ## Product Surfaces
 
-- `/` modern marketing site for daily drivers, collector cars, and business fleets
+- `/` mobile detailing services, contact information, and monthly care plans
+- `/book` guest or signed-in scheduling, including service-specific links such as `/book?service=exterior_reset`
 - `/membership` per-vehicle plan configurator with live monthly totals
 - `/account` account creation and sign in
 - `/portal` member vehicles, visits, plan status, and Stripe billing access
@@ -32,6 +33,16 @@ For persistent local data, copy `.env.example` to `.env.local`, create a Postgre
 npm run db:migrate
 npm run dev
 ```
+
+## Booking Operations
+
+Use the Render start command `npm run db:migrate && npm start` with `DATABASE_URL` and `SESSION_SECRET` set. Without a database the calendar is a labeled local preview and sends no requests. No extra Stripe configuration is needed for bookings.
+
+Online scheduling offers the next 60 calendar days starting tomorrow, including weekends. Each day has three Phoenix arrival windows (8–11 AM, 11 AM–2 PM, 2–5 PM). A requested, confirmed, or in-progress visit holds one window across the public site, member portal, and admin schedule. Cancelling or moving it releases that window. This is a single-crew schedule, not automatic duration or travel-time planning.
+
+Review **Admin > Appointments > Requested**, contact the customer to agree on price and timing, and confirm or reschedule. The scheduler does not charge a card or send automatic messages. Guest contact details and vehicle descriptions stay on the appointment; they do not create a login or link to an account by email. Signed-in bookings appear in the member portal.
+
+Run `node --test scripts/test-bookings.mjs` with `TEST_DATABASE_URL` pointing at a disposable PostgreSQL test database. It checks repeat migration, conflicting reservations, rescheduling, and cancellation inside a rolled-back schema.
 
 ## Stripe Setup
 

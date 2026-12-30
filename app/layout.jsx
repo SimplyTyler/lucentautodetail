@@ -1,18 +1,19 @@
 import "./admin/admin.css";
 import "./globals.css";
+import "./brand.css";
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://lucentautodetail.onrender.com"),
   title: {
-    default: "Lucent Auto Detail | Membership Car Care",
+    default: "Lucent Auto Detail | Mobile Detailing & Ceramic Coating",
     template: "%s | Lucent Auto Detail"
   },
   description:
-    "Recurring, detail-first vehicle care for daily drivers, collector cars, and business fleets.",
+    "Mobile auto detailing, ceramic coating, and monthly car care in Paradise Valley, Scottsdale, and Phoenix.",
   openGraph: {
     title: "Lucent Auto Detail",
     description: "Precision detailing, built around your vehicles.",
-    images: ["/lucent-hero-v2.jpg"]
+    images: ["/exterior.webp"]
   }
 };
 

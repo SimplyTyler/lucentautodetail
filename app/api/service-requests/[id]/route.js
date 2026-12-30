@@ -39,6 +39,9 @@ export async function PATCH(request, { params }) {
     if (!result.rows[0]) return NextResponse.json({ error: "This visit can no longer be changed." }, { status: 409 });
     return NextResponse.json({ request: { ...result.rows[0], make: vehicle.rows[0].make, model: vehicle.rows[0].model, nickname: vehicle.rows[0].nickname } });
   } catch (error) {
+    if (error.constraint === "service_window_reserved") {
+      return NextResponse.json({ error: "That arrival window has been taken. Choose another date or time." }, { status: 409 });
+    }
     console.error("Visit update failed", error);
     return NextResponse.json({ error: "Visit request could not be updated." }, { status: 500 });
   }

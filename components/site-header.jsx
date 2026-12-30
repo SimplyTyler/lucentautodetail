@@ -1,48 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, UserRound, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRight, Menu, UserRound, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 
 const links = [
+  ["Home", "/"],
+  ["Services", "/#services"],
   ["Memberships", "/#memberships"],
-  ["Collectors", "/#collectors"],
-  ["Fleets", "/#fleets"],
-  ["How it works", "/#process"]
+  ["About", "/#about"],
+  ["Contact", "/#contact"]
 ];
 
-export function SiteHeader({ tone = "dark" }) {
+export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const path = usePathname();
+  const account = <Link className="signInLink" href="/account"><UserRound size={18} /> Account</Link>;
 
   return (
-    <header className={`siteHeader siteHeader${tone === "light" ? "Light" : "Dark"}`}>
-      <div className="siteHeaderInner">
+    <header className="masthead" onKeyDown={e => {
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+        toggle.current.focus();
+      }
+    }}>
+      <div className="chromeShell mastRow" onClick={e => { if (e.target.closest("a")) setOpen(false); }}>
         <Logo />
-        <nav className={`siteNav ${open ? "siteNavOpen" : ""}`} aria-label="Primary navigation">
+        <nav id="mainMenu" className={open ? "menuShown" : ""} aria-label="Main navigation">
           {links.map(([label, href]) => (
-            <Link href={href} key={href} onClick={() => setOpen(false)}>
+            <Link key={href} href={href} aria-current={path === href || (path === "/membership" && label === "Memberships") ? "page" : undefined}>
               {label}
             </Link>
           ))}
-          <Link className="accountLink" href="/account" onClick={() => setOpen(false)}>
-            <UserRound size={17} aria-hidden="true" />
-            Account
-          </Link>
-          <Link className="button buttonLime headerCta" href="/membership" onClick={() => setOpen(false)}>
-            Build your plan
-          </Link>
+          {account}
         </nav>
-        <button
-          className="iconButton mobileMenuButton"
-          type="button"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          title={open ? "Close navigation" : "Open navigation"}
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="mastActions">
+          {account}
+          <Link className="silverBtn" href="/book">Book now <ArrowUpRight size={17} /></Link>
+          <button type="button" className="menuToggle" ref={toggle} aria-expanded={open} aria-controls="mainMenu"
+            aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
     </header>
   );

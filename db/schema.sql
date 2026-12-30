@@ -109,6 +109,42 @@ ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS admin_notes TEXT;
 ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS assigned_detailer TEXT;
 ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
 
+-- Guest details stay on the request, never linked by an unverified email.
+ALTER TABLE service_requests ALTER COLUMN user_id DROP NOT NULL;
+ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS guest_name TEXT;
+ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS guest_email TEXT;
+ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS guest_vehicle TEXT;
+ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS contact_phone TEXT;
+CREATE INDEX IF NOT EXISTS service_requests_schedule_idx ON service_requests(preferred_date, preferred_window);
+
+-- Serialize competing reservations, including admin/member edits. Allow pre-existing
+-- overlaps to be edited or cancelled without invalidating the migration.
+CREATE OR REPLACE FUNCTION reserve_arrival_window() RETURNS trigger LANGUAGE plpgsql AS $reserve$
+BEGIN
+  IF NEW.status NOT IN ('requested','confirmed','in_progress')
+     OR NEW.preferred_date IS NULL OR NEW.preferred_window IS NULL THEN
+    RETURN NEW;
+  END IF;
+  IF TG_OP = 'UPDATE' AND OLD.status IN ('requested','confirmed','in_progress')
+     AND OLD.preferred_date = NEW.preferred_date AND OLD.preferred_window = NEW.preferred_window THEN
+    RETURN NEW;
+  END IF;
+
+  PERFORM pg_advisory_xact_lock(NEW.preferred_date - DATE '2000-01-01', hashtext(NEW.preferred_window));
+  IF EXISTS (SELECT 1 FROM service_requests
+             WHERE preferred_date = NEW.preferred_date AND preferred_window = NEW.preferred_window
+               AND status IN ('requested','confirmed','in_progress') AND id <> NEW.id) THEN
+    RAISE EXCEPTION 'Arrival window reserved'
+      USING ERRCODE = '23505', CONSTRAINT = 'service_window_reserved';
+  END IF;
+  RETURN NEW;
+END;
+$reserve$;
+
+DROP TRIGGER IF EXISTS check_arrival_window ON service_requests;
+CREATE TRIGGER check_arrival_window BEFORE INSERT OR UPDATE ON service_requests
+FOR EACH ROW EXECUTE FUNCTION reserve_arrival_window();
+
 CREATE TABLE IF NOT EXISTS crm_activities (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

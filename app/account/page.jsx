@@ -19,7 +19,7 @@ export default async function AccountPage({ searchParams }) {
   return (
     <main className="accountPage">
       <section className="accountVisual">
-        <Image src="/lucent-hero-v2.jpg" alt="Freshly detailed graphite sports coupe" fill priority sizes="(max-width: 900px) 100vw, 54vw" />
+        <Image src="/interior.webp" alt="Detailed black leather interior" style={{ objectPosition: "72% center" }} unoptimized fill priority sizes="(max-width: 900px) 100vw, 54vw" />
         <div className="accountVisualOverlay" />
         <Logo />
         <div className="accountVisualCopy">

@@ -9,7 +9,7 @@ export async function GET() {
   if (!session && hasDatabase()) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   if (!hasDatabase()) return NextResponse.json({ requests: [] });
   const result = await query(
-    `SELECT sr.*, v.make, v.model, v.nickname
+    `SELECT sr.*, sr.preferred_date::text AS preferred_date, v.make, v.model, v.nickname
      FROM service_requests sr
      LEFT JOIN vehicles v ON v.id = sr.vehicle_id
      WHERE sr.user_id = $1
@@ -45,6 +45,9 @@ export async function POST(request) {
     }
     return NextResponse.json({ request: { id: requestId, user_id: "preview", status: "requested", ...value } }, { status: 201 });
   } catch (error) {
+    if (error.constraint === "service_window_reserved") {
+      return NextResponse.json({ error: "That arrival window has been taken. Choose another date or time." }, { status: 409 });
+    }
     console.error("Service request failed", error);
     return NextResponse.json({ error: "Visit request could not be saved." }, { status: 500 });
   }

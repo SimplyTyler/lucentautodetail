@@ -1,21 +1,10 @@
 import { NextResponse } from "next/server";
 import { authorizeAdminRequest } from "../../../../../lib/admin";
+import { appointmentById } from "../../../../../lib/admin-data";
 import { hasDatabase, query } from "../../../../../lib/db";
 import { currentBusinessDate, normalizeVisitInput } from "../../../../../lib/visits";
 
 const appointmentStatuses = new Set(["requested", "confirmed", "in_progress", "completed", "cancelled"]);
-
-async function appointmentById(id) {
-  const result = await query(
-    `SELECT sr.*, u.name AS customer_name, u.email AS customer_email, v.make, v.model, v.nickname
-     FROM service_requests sr
-     JOIN users u ON u.id = sr.user_id
-     LEFT JOIN vehicles v ON v.id = sr.vehicle_id
-     WHERE sr.id = $1`,
-    [id]
-  );
-  return result.rows[0];
-}
 
 export async function PATCH(request, { params }) {
   const admin = await authorizeAdminRequest();
@@ -35,7 +24,7 @@ export async function PATCH(request, { params }) {
       return NextResponse.json({ appointment: { id, status: appointmentStatuses.has(body.status) ? body.status : "confirmed", ...normalized.value, admin_notes: String(body.adminNotes || "").trim() || null, assigned_detailer: String(body.assignedDetailer || "").trim() || null }, preview: true });
     }
 
-    const existing = await query("SELECT * FROM service_requests WHERE id = $1", [id]);
+    const existing = await query("SELECT *, preferred_date::text AS preferred_date FROM service_requests WHERE id = $1", [id]);
     const appointment = existing.rows[0];
     if (!appointment) return NextResponse.json({ error: "Appointment was not found." }, { status: 404 });
 
@@ -49,15 +38,17 @@ export async function PATCH(request, { params }) {
       return NextResponse.json({ appointment: await appointmentById(id) });
     }
 
-    const normalized = normalizeVisitInput(body, { allowPast: true });
+    const normalized = normalizeVisitInput(body, { allowPast: true, guest: !appointment.user_id });
     if (normalized.error) return NextResponse.json({ error: normalized.error }, { status: 400 });
     const value = normalized.value;
     const existingDate = String(appointment.preferred_date || "").slice(0, 10);
     if (value.preferred_date < currentBusinessDate() && value.preferred_date !== existingDate) {
       return NextResponse.json({ error: "Rescheduled appointments must use today or a future date." }, { status: 400 });
     }
-    const vehicle = await query("SELECT id FROM vehicles WHERE id = $1 AND user_id = $2", [value.vehicle_id, appointment.user_id]);
-    if (!vehicle.rows[0]) return NextResponse.json({ error: "That vehicle does not belong to this customer." }, { status: 400 });
+    if (appointment.user_id) {
+      const vehicle = await query("SELECT id FROM vehicles WHERE id = $1 AND user_id = $2", [value.vehicle_id, appointment.user_id]);
+      if (!vehicle.rows[0]) return NextResponse.json({ error: "That vehicle does not belong to this customer." }, { status: 400 });
+    }
     const status = appointmentStatuses.has(body.status) ? body.status : appointment.status;
     const adminNotes = String(body.adminNotes || "").trim().slice(0, 2000) || null;
     const assignedDetailer = String(body.assignedDetailer || "").trim().slice(0, 100) || null;
@@ -71,6 +62,9 @@ export async function PATCH(request, { params }) {
     );
     return NextResponse.json({ appointment: await appointmentById(id) });
   } catch (error) {
+    if (error.constraint === "service_window_reserved") {
+      return NextResponse.json({ error: "That arrival window has been taken. Choose another date or time." }, { status: 409 });
+    }
     console.error("Admin appointment update failed", error);
     return NextResponse.json({ error: "Appointment could not be updated." }, { status: 500 });
   }

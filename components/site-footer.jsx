@@ -1,39 +1,36 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Camera, Mail, Phone } from "lucide-react";
 import { Logo } from "./logo";
 
 export function SiteFooter() {
   return (
-    <footer className="siteFooter">
-      <div className="footerTop">
-        <div>
-          <Logo />
-          <p>Recurring vehicle care for daily drivers, collector garages, and working fleets.</p>
-        </div>
-        <div className="footerLinks">
+    <footer className="lucentFoot" id="contact">
+      <div className="chromeShell">
+        <div className="footGrid">
           <div>
-            <span>Explore</span>
-            <Link href="/#memberships">Memberships</Link>
-            <Link href="/#collectors">Collector care</Link>
-            <Link href="/#fleets">Fleet care</Link>
+            <Logo />
+            <p>Paradise Valley, Scottsdale<br />and Phoenix, Arizona</p>
           </div>
           <div>
-            <span>Account</span>
-            <Link href="/account">Sign in</Link>
+            <strong>Explore</strong>
+            <Link href="/#services">Services</Link>
+            <Link href="/#about">About Lucent</Link>
+            <Link href="/book">Book now <ArrowUpRight size={15} /></Link>
+          </div>
+          <div>
+            <strong>Memberships</strong>
             <Link href="/membership">Build a plan</Link>
+            <Link href="/account">Account</Link>
             <Link href="/portal">Member portal</Link>
           </div>
           <div>
-            <span>Contact</span>
-            <a href="mailto:hello@lucentautodetail.com">
-              Email Lucent <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+            <strong>Contact Lucas</strong>
+            <a href="tel:+14806754589"><Phone size={16} />480-675-4589</a>
+            <a href="mailto:lucentdetail1@gmail.com"><Mail size={16} />lucentdetail1@gmail.com</a>
+            <a href="https://www.instagram.com/lucent.autodetail/"><Camera size={16} />lucent.autodetail</a>
           </div>
         </div>
-      </div>
-      <div className="footerBottom">
-        <span>© {new Date().getFullYear()} Lucent Auto Detail</span>
-        <span>Precision care. Consistently.</span>
+        <div className="footLegal">&copy; {new Date().getFullYear()} Lucent Auto Detail</div>
       </div>
     </footer>
   );
