@@ -1,0 +1,156 @@
+.joinBanner {
+  padding: 82px 0;
+  background: linear-gradient(90deg,#08090be6,#08090b15), url(/cockpit.webp) 75% center / cover;
+}
+.joinBanner .trackLabel { margin-bottom: 18px; }
+.joinBanner p { margin-top: 16px; font-size: 19px; color: #f1f1f1; }
+.joinPage .buildPlan { padding: 52px 0 80px; animation: ascend .6s var(--ease); }
+.joinPage .planBuilder { background: none; box-shadow: none; border: none; }
+.joinPage .planChoice {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-bottom: 2px solid var(--hair);
+  background: none;
+  color: white;
+}
+.joinPage .planChoice:hover { background: #ffffff05; }
+.joinPage .planChoiceActive { border-bottom-color: var(--sun); background: #ffffff09; }
+.joinPage .planChoice :is(span,small) { color: var(--soft); margin: 0; }
+.joinPage .planChoice > strong { font-size: 30px; margin-bottom: 0; }
+.joinPage .planChoice > i { border-color: var(--hair); }
+.joinPage .planChoiceActive > i { background: var(--sun); }
+.joinPage .planSummary { gap: 6%; padding-top: 48px; grid-template-columns: minmax(0,1fr) minmax(355px,36%); }
+.joinPage .planSummaryCopy { padding: 16px 0; animation: ascend .45s var(--ease); }
+.joinPage .planSummaryCopy .kicker, .joinPage .checkList svg { color: var(--sun); }
+.joinPage .planSummaryCopy p { color: var(--soft); }
+.joinPage .planCheckout { border: 1px solid var(--hair); background: #151618; border-radius: 7px; padding: 28px; }
+.joinPage .stepper { background: #0b0c0d; border-color: var(--hair); border-radius: 5px; }
+.joinPage .stepper button { background: #202227; color: white; border-color: var(--hair); }
+.joinPage .stepper button:hover:enabled { background: #404247; }
+.joinPage :is(.priceTotal span,.priceTotal small,.fieldLabel,.secureNote) { color: var(--soft); }
+.joinPage .priceTotal { border-color: var(--hair); }
+.joinPage .priceTotal strong { animation: ascend .36s var(--ease); }
+.joinPage .planCheckout .secureNote { margin-top: 14px; font-size: 13px; }
+.joinPage .checkoutButton, .buttonLime { background: var(--sun); color: #101114; border-color: transparent; box-shadow: none; }
+.joinPage .checkoutButton:hover:not(:disabled), .buttonLime:hover:not(:disabled) { background: #ff874e; color: #101114; box-shadow: none; }
+.joinPage .planNotes { border-top: 1px solid var(--hair); margin-top: 42px; padding-block: 30px; }
+.joinPage .planNotes p { margin-top: 12px; max-width: 740px; font-size: 16px; }
+.welcomePage { min-height: 100svh; isolation: isolate; position: relative; }
+.welcomePage::before {
+  position: absolute; content: ""; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#090b0e 0%, #090b0efd 24%, #090b0edd 36%, transparent 72%), url(/sonoran.webp) center / cover;
+}
+.welcomeForm { min-height: calc(100svh - 91px); display: flex; align-items: center; padding: 52px 0; }
+.welcomePage .authPanel { margin: 0; width: min(440px, 100%); }
+.welcomePage .authTabs { margin-bottom: 32px; border-color: var(--hair); }
+.welcomePage .authTabs button, .welcomePage .authHeading p, .welcomePage .authForm label > span:first-child { color: #ccd0d5; }
+.welcomePage .authTabs button { padding-inline: 15px; }
+.welcomePage .authTabs button[aria-selected=true] { color: white; }
+.welcomePage .authTabs button[aria-selected=true]::after { background-color: var(--sun); }
+.welcomePage .authHeading { animation: ascend .5s var(--ease); }
+.welcomePage h1 { font-size: 60px; }
+.welcomePage .authHeading p { margin: 14px 0 20px; }
+.welcomePage .authForm input { background: #121316ed; color: white; border-color: #ffffff54; border-radius: 5px; min-height: 50px; }
+.welcomePage .authForm input:focus { border-color: var(--sun); }
+.welcomePage .authForm input[type=checkbox] { min-height: 18px; }
+.welcomePage .passwordToggle { color: #eee; }
+.welcomePage .checkField > span { color: #d1d5d6; }
+.welcomePage .previewNotice { background: #181a1d; color: #ced0d6; border-color: var(--hair); }
+.portalLayout { background-color: var(--paper); }
+.portalSidebar { background: #0b0c0e; }
+.portalSidebar nav a { font-weight: 550; font-size: 15px; }
+.portalSidebar nav .portalNavActive { background: #ff692e1a; box-shadow: inset 3px 0 var(--sun); }
+.portalSidebar nav .portalNavActive svg { color: var(--sun); }
+.portalMain { animation: ascend .45s var(--ease); }
+.portalMain .kicker { color: #994019; }
+.portalMain .portalHeader h1 { font: 400 45px/1.16 var(--poster); text-transform: uppercase; overflow-wrap: anywhere; }
+.portalMain .portalHeader { align-items: center; }
+.portalMain :is(.portalMetrics, .adminWorkspaceStats) { border-radius: 6px; background: white; border: 1px solid var(--line); }
+.portalMain :is(.portalMetrics, .adminWorkspaceStats) > div { padding: 20px; }
+.portalMain :is(.portalMetrics, .adminWorkspaceStats) > div strong { font-size: 32px; }
+.portalMain .segmentedControl { background-color: #e8e9ec; }
+.portalMain :is(input,select,textarea):focus { border-color: #b14b21; box-shadow: 0 0 0 3px #ff692e20; }
+.bookingContact { flex-wrap: wrap; font-size: 14px; align-items: center; overflow-wrap: anywhere; }
+.bookingContact a { text-decoration: underline; }
+@media (max-width: 1000px) {
+  .joinPage .planSummary { grid-template-columns: 1fr; gap: 20px; }
+  .joinPage .planCheckout { max-width: 560px; width: 100%; }
+  .welcomePage::before { background: linear-gradient(90deg,#090b0ef7 0%,#090b0eeb 42%,#090b0e66), url(/sonoran.webp) 67% center / cover; }
+}
+@media (max-width: 900px) {
+  .portalSidebar {
+    display: grid;
+    position: sticky;
+    z-index: 5;
+    grid-template-columns: minmax(0,1fr) auto auto;
+    grid-template-rows: auto auto;
+    padding: 8px 16px 12px;
+    gap: 8px 12px;
+    border-right: none;
+  }
+  .portalSidebar > .compactMark { grid-area: 1 / 1; width: 155px; }
+  .portalSidebar .sidebarUser { grid-row: 1; }
+  .portalSidebar .sidebarUser { grid-column: 3; display: flex; align-items: center; margin: 0; }
+  .portalSidebar .sidebarUser > span { display: none; }
+  .portalSidebar .adminPortalLink { grid-row: 1; grid-column: 2; }
+  .portalSidebar nav, .adminSidebar nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 4px;
+  }
+  .portalSidebar:not(.adminSidebar) nav { grid-template-columns: 1fr 1fr .8fr 1.35fr; }
+  .portalSidebar:not(.adminSidebar) nav:has(:nth-child(5)) { grid-template-columns: 1fr 1fr .75fr 1.42fr .85fr; }
+  .adminSidebar nav:has(:nth-child(6)) { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .portalSidebar nav a { width: auto; padding: 6px 0; min-height: 48px; gap: 4px; flex-direction: column; font-size: 12px; }
+  .portalSidebar nav .portalNavActive { box-shadow: inset 0 -2px var(--sun); }
+}
+@media (max-width: 680px) {
+  .joinBanner { padding: 54px 0; }
+  .joinPage h1, .welcomePage h1 { font-size: 46px; }
+  .joinBanner p { font-size: 16px; max-width: 285px; }
+  .joinPage .buildPlan { padding-block: 26px; }
+  .joinPage .planChoices { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .joinPage .planChoice { padding: 10px 6px 16px; min-height: 78px; align-items: center; }
+  .joinPage .planChoice > span, .joinPage .planChoice > i { display: none; }
+  .joinPage .planChoice > strong { font-size: 20px; }
+  .joinPage .planChoice > small { font-size: 12px; text-align: center; }
+  .joinPage .planSummary { padding-top: 18px; }
+  .joinPage .planSummaryCopy h3 { font-size: 27px; }
+  .joinPage .planSummaryCopy p { font-size: 16px; }
+  .joinPage .checkList { margin-top: 18px; gap: 10px; }
+  .joinPage .planCheckout { padding: 22px; }
+  .welcomeForm { padding: 38px 0 60px; min-height: auto; }
+  .welcomePage::before { background: linear-gradient(#090b0efa 12%,#090b0ece 80%), url(/sonoran.webp) 70% center / cover; }
+  .welcomePage h1 { font-size: 43px; }
+  .portalMain .portalHeader h1 { font-size: 35px; }
+  .portalMain .portalHeader { align-items: stretch; }
+  .portalMain :is(.portalMetrics, .adminWorkspaceStats) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .portalMain :is(.portalMetrics, .adminWorkspaceStats) > div { padding: 14px; }
+  .portalMain :is(.portalMetrics, .adminWorkspaceStats) > div strong { font-size: 24px; }
+  .portalSidebar .adminPortalLink { width: auto; gap: 6px; padding: 0 8px; font-size: 12px; }
+  .adminSidebar { position: relative; }
+  .adminSidebar nav:has(:nth-child(6)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .adminSidebar nav a { flex-direction: row; font-size: 12px; gap: 6px; }
+  .adminSidebar nav svg { width: 15px; }
+}
+@media (max-width: 430px) {
+  .portalSidebar .compactMark { width: 128px; }
+  .portalSidebar nav:has(:nth-child(5)):not(:has(:nth-child(6))) a { font-size: 10px; }
+  .adminSidebar nav a { flex-direction: column; }
+}
+@media (max-width: 355px) {
+  .joinPage h1, .welcomePage h1 { font-size: 36px; }
+  .portalSidebar { padding-inline: 10px; gap: 6px; }
+  .portalSidebar .compactMark { width: 114px; }
+  .portalSidebar nav a { font-size: 11px; }
+  .portalSidebar:not(.adminSidebar) nav:has(:nth-child(5)) { grid-template-columns: repeat(3,1fr); }
+  .joinPage .planChoice > strong { font-size: 18px; }
+  .joinPage .planChoice > small { font-size: 11px; }
+  .welcomePage .authTabs button { padding-inline: 11px; }
+}

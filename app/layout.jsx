@@ -1,14 +1,27 @@
+import "./admin/admin.css";
 import "./globals.css";
+import "./brand.css";
+import "./members.css";
 
 export const metadata = {
-  title: "Lucent Auto Detail | Premium Mobile & Studio Detailing",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://lucentautodetail.onrender.com"),
+  title: {
+    default: "Lucent Auto Detail | Mobile Detailing & Ceramic Coating",
+    template: "%s | Lucent Auto Detail"
+  },
   description:
-    "Lucent Auto Detail provides meticulous exterior, interior, ceramic, and maintenance detailing for drivers who want their vehicle to look freshly finished."
+    "Mobile auto detailing, ceramic coating, and monthly car care in Paradise Valley, Scottsdale, and Phoenix.",
+  openGraph: {
+    title: "Lucent Auto Detail",
+    description: "Precision detailing, built around your vehicles.",
+    images: ["/sonoran.webp"]
+  }
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><link rel="preload" as="font" href="/anton.woff2" type="font/woff2" crossOrigin="anonymous" /></head>
       <body>{children}</body>
     </html>
   );
