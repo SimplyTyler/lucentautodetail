@@ -414,161 +414,7 @@ label > span:first-child {
   transform: translateY(0);
 }
 
-/* Membership page */
-.lightPage {
-  min-height: 100vh;
-  background: var(--paper);
-}
-
-.membershipHero {
-  width: min(1240px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 70px 0 54px;
-}
-
-.backLink {
-  width: fit-content;
-  margin-bottom: 52px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.membershipHero h1 {
-  max-width: 940px;
-  margin-bottom: 20px;
-  font-size: 4.8rem;
-  line-height: 0.98;
-}
-
-.membershipHero > p {
-  max-width: 720px;
-  color: var(--muted);
-  font-size: 1.1rem;
-  line-height: 1.7;
-}
-
-.trustLine {
-  margin-top: 28px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.trustLine span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.trustLine svg {
-  color: var(--lime-dark);
-}
-
-.membershipBuilderPage {
-  width: min(1240px, calc(100% - 48px));
-  margin: 0 auto 80px;
-}
-
-.membershipFinePrint {
-  width: min(1240px, calc(100% - 48px));
-  margin: 0 auto 100px;
-  padding: 30px 0;
-  border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 0.35fr 1fr;
-  gap: 30px;
-}
-
-.membershipFinePrint p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-/* Account */
-.accountPage {
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  background: var(--white);
-}
-
-.accountVisual {
-  position: relative;
-  min-height: 100svh;
-  padding: 34px 44px;
-  color: var(--white);
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.accountVisual > img {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 62% center;
-}
-
-.accountVisualOverlay {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(8, 10, 8, 0.45), rgba(8, 10, 8, 0.12) 38%, rgba(8, 10, 8, 0.9));
-}
-
-.accountVisualCopy {
-  position: absolute;
-  left: 44px;
-  right: 44px;
-  bottom: 46px;
-  max-width: 610px;
-}
-
-.accountVisualCopy h2 {
-  margin-bottom: 24px;
-  font-size: 3.6rem;
-  line-height: 1;
-}
-
-.accountVisualCopy ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-}
-
-.accountVisualCopy li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.86rem;
-}
-
-.accountVisualCopy li svg {
-  color: var(--lime);
-}
-
-.accountFormSide {
-  min-width: 0;
-  padding: 36px 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.accountFormSide .backLink {
-  position: absolute;
-  top: 34px;
-  margin: 0;
-}
-
+/* Account access */
 .authPanel {
   width: min(480px, 100%);
   margin: 40px auto 0;
@@ -2716,11 +2562,6 @@ td:first-child small {
 @media (max-width: 900px) {
   .planSummary { grid-template-columns: 1fr; }
   .planCheckout { border-left: 0; border-top: 1px solid var(--line); }
-  .accountPage { grid-template-columns: 1fr; }
-  .accountVisual { min-height: 42svh; }
-  .accountVisualCopy { display: none; }
-  .accountFormSide { min-height: 58svh; padding: 70px 24px; }
-  .accountFormSide .backLink { top: calc(42svh + 20px); }
   .authPanel { margin-top: 20px; }
   .portalLayout { display: block; }
   .portalSidebar { position: relative; width: 100%; height: auto; padding: 14px 20px; flex-direction: row; align-items: center; gap: 20px; }
@@ -2769,9 +2610,6 @@ td:first-child small {
 }
 
 @media (max-width: 640px) {
-  .membershipHero,
-  .membershipBuilderPage,
-  .membershipFinePrint { width: min(100% - 32px, 1240px); }
   .planChoices { grid-template-columns: 1fr; }
   .planChoice { min-height: 112px; border-right: 0; }
   .planSummaryCopy,
@@ -2779,15 +2617,6 @@ td:first-child small {
   .planSummaryCopy h3 { font-size: 1.8rem; }
   .checkList { grid-template-columns: 1fr; }
   .priceTotal strong { font-size: 2.25rem; }
-  .membershipHero { padding: 44px 0 36px; }
-  .membershipHero .backLink { margin-bottom: 38px; }
-  .membershipHero h1 { font-size: 3rem; }
-  .membershipHero > p { font-size: 1rem; }
-  .membershipBuilderPage { margin-bottom: 58px; }
-  .membershipFinePrint { grid-template-columns: 1fr; margin-bottom: 70px; }
-  .accountVisual { min-height: 34svh; padding: 24px; }
-  .accountFormSide { min-height: 66svh; padding: 72px 20px 42px; }
-  .accountFormSide .backLink { top: calc(34svh + 18px); }
   .authTabs { margin-bottom: 32px; }
   .authTabs button { padding-inline: 12px; }
   .authHeading h1 { font-size: 2.35rem; }

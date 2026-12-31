@@ -1,6 +1,6 @@
 .schedulePage { color-scheme: dark; background: #0b0c0e; }
 .scheduleWrap { width: min(90%, 1040px); margin: auto; padding: 62px 0 100px; min-height: 75svh; }
-.scheduleWrap h1 { font-size: 52px; font-weight: 600; margin: 0 0 24px; scroll-margin-top: 24px; outline: none; }
+.scheduleWrap h1 { font-size: 66px; font-weight: 400; margin: 0 0 24px; scroll-margin-top: 24px; outline: none; }
 .scheduleWrap h2 { font-size: 24px; font-weight: 600; margin: 0; }
 .scheduleWrap h3 { font-size: 18px; font-weight: 550; margin: 0; }
 .scheduleWrap p { color: var(--soft); line-height: 1.6; margin: 12px 0 0; }
@@ -8,7 +8,7 @@
 .previewBanner a { text-decoration: underline; color: white; }
 .bookingSteps { display: flex; gap: 30px; margin: 26px 0 36px; border-bottom: 1px solid var(--hairline); }
 .bookingSteps span { padding: 12px 0 16px; font-size: 16px; color: #a8acb3; }
-.bookingSteps [aria-current] { color: white; box-shadow: 0 2px white; }
+.bookingSteps [aria-current] { color: white; box-shadow: 0 2px var(--sun); }
 .scheduleLayout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 7%; align-items: start; }
 .scheduleLayout fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
 .scheduleLayout label { display: grid; gap: 10px; font-weight: 550; font-size: 15px; }
@@ -32,11 +32,11 @@
 }
 .monthGrid button:disabled { background: none; }
 .monthGrid button:hover:enabled, .slotChoices button:hover:enabled { border-color: #d1d5da; }
-.scheduleLayout [aria-pressed=true] { background: var(--metal); color: #090a0c; }
+.scheduleLayout [aria-pressed=true] { background: var(--sun); color: #090a0c; }
 .slotChoices { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .slotChoices button { display: grid; gap: 5px; padding: 15px 0; border-color: var(--hairline); }
 .scheduleLayout small { font-weight: 400; color: var(--soft); }
-.slotChoices button[aria-pressed=true] small { color: #32353a; }
+.slotChoices button[aria-pressed=true] small { color: #251107; }
 .bookingSummary { padding: 28px; border: 1px solid var(--hairline); background: #131416; border-radius: 8px; position: sticky; top: 22px; }
 .bookingSummary h2 { padding-bottom: 22px; border-bottom: 1px solid var(--hairline); }
 .bookingSummary strong { display: block; margin: 22px 0 18px; font-weight: 550; font-size: 18px; }
@@ -45,7 +45,7 @@
 .bookingSummary span svg { width: 17px; height: 17px; }
 .bookingSummary p { font-size: 15px; margin: 22px 0; }
 .bookingSummary [role=alert] { color: #ffbfae; }
-.bookingSummary .silverBtn { width: 100%; min-height: 50px; }
+.bookingSummary .sunBtn { width: 100%; min-height: 50px; }
 .bookingSummary a, .editTime { justify-content: center; padding: 0; margin-top: 20px; background: none; border: 0; width: 100%; }
 .bookingSummary a:last-child { border-top: 1px solid var(--hairline); padding-top: 20px; color: var(--soft); }
 .bookingFields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 16px; }
@@ -61,7 +61,7 @@
 @media (max-width: 880px) {
   .scheduleWrap { max-width: 600px; padding-block: 36px 56px; }
   .scheduleLayout { grid-template-columns: minmax(0,1fr); gap: 30px; }
-  .scheduleWrap h1 { font-size: 38px; }
+  .scheduleWrap h1 { font-size: 46px; }
   .bookingSteps { margin: 12px 0 26px; gap: 20px; }
   .bookingSteps span { font-size: 14px; }
   .monthGrid { gap: 3px; }
@@ -75,4 +75,22 @@
   .bookingFields { grid-template-columns: minmax(0,1fr); gap: 18px; }
   .vehicleInputs { grid-template-columns: 1fr 1fr; }
   .vehicleInputs label:first-child { grid-column: 1 / -1; }
+}
+.scheduleWrap .trackLabel { margin-bottom: 14px; }
+.scheduleWrap .previewBanner { margin-bottom: 16px; border-color: var(--sun); }
+.scheduleWrap .slotError { color: #ffbfae; margin-bottom: 16px; }
+.scheduleWrap .bookingVisual { height: 145px; border-radius: 7px 7px 0 0; margin: -28px -28px 25px; background: url(/sonoran.webp) 74% center / cover; }
+.bookingVisual[data-service="ceramic_consultation"] { background-image: url(/work/audi.webp); background-position: 50% 50%; }
+.bookingVisual[data-service="interior_focus"] { background-image: url(/cockpit.webp); }
+.bookingVisual[data-service="exterior_reset"] { background-image: url(/exterior.webp); }
+.bookingSummary span svg { color: var(--sun); }
+.scheduleWrap { animation: ascend .6s var(--ease); }
+.scheduleLayout .bookingFields, .bookingDone, .monthGrid { animation: ascend .4s var(--ease); }
+@media (max-width: 880px) {
+  .scheduleWrap .bookingVisual { display: none; }
+  .bookingSummary span { margin: 8px 0; }
+  .bookingSummary p { margin-block: 12px; }
+  .bookingSummary h2 { font-size: 20px; padding-bottom: 13px; }
+  .bookingSummary strong { margin: 14px 0 12px; }
+  .scheduleWrap .previewBanner { font-size: 14px; }
 }

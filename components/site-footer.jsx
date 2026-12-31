@@ -1,25 +1,29 @@
 import Link from "next/link";
-import { ArrowUpRight, Camera, Mail, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Camera, Mail, Phone } from "lucide-react";
 import { Logo } from "./logo";
 
 export function SiteFooter() {
   return (
-    <footer className="lucentFoot" id="contact">
-      <div className="chromeShell">
+    <footer id="contact" className="lucentFoot">
+      <div className="shell">
+        <div className="contactStrip">
+          <h2>Ready to <em>roll?</em></h2>
+          <Link href="/book" className="sunBtn">Book now <ArrowUpRight size={20} /></Link>
+        </div>
         <div className="footGrid">
           <div>
             <Logo />
-            <p>Paradise Valley, Scottsdale<br />and Phoenix, Arizona</p>
+            <p>Mobile service in Paradise Valley,<br />Scottsdale and Phoenix, Arizona.</p>
           </div>
           <div>
-            <strong>Explore</strong>
+            <strong>Lucent</strong>
             <Link href="/#services">Services</Link>
-            <Link href="/#about">About Lucent</Link>
-            <Link href="/book">Book now <ArrowUpRight size={15} /></Link>
+            <Link href="/#work">Our work</Link>
+            <Link href="/#about">About Lucas</Link>
           </div>
           <div>
-            <strong>Memberships</strong>
-            <Link href="/membership">Build a plan</Link>
+            <strong>Members</strong>
+            <Link href="/membership">Plans</Link>
             <Link href="/account">Account</Link>
             <Link href="/portal">Member portal</Link>
           </div>
@@ -27,10 +31,12 @@ export function SiteFooter() {
             <strong>Contact Lucas</strong>
             <a href="tel:+14806754589"><Phone size={16} />480-675-4589</a>
             <a href="mailto:lucentdetail1@gmail.com"><Mail size={16} />lucentdetail1@gmail.com</a>
-            <a href="https://www.instagram.com/lucent.autodetail/"><Camera size={16} />lucent.autodetail</a>
+            <a href="https://www.instagram.com/lucent.autodetail/"><Camera size={16} />@lucent.autodetail</a>
           </div>
         </div>
-        <div className="footLegal">&copy; {new Date().getFullYear()} Lucent Auto Detail</div>
+        <div className="footLegal">&copy; {new Date().getFullYear()} Lucent Auto Detail
+          <a href="#top">Back to top <ArrowUp size={15} /></a>
+        </div>
       </div>
     </footer>
   );

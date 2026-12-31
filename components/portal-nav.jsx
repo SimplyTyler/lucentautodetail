@@ -29,7 +29,7 @@ export function PortalNav({ user, admin = false }) {
       <Logo compact />
       <nav aria-label="Portal navigation">
         {links.map(([label, href, Icon]) => (
-          <Link className={pathname === href || (href !== "/portal" && pathname.startsWith(`${href}/`)) ? "portalNavActive" : ""} href={href} key={label}>
+          <Link className={pathname === href || (href !== "/portal" && pathname.startsWith(`${href}/`)) ? "portalNavActive" : ""} href={href} key={label} title={label} aria-current={pathname === href ? "page" : undefined}>
             <Icon size={18} aria-hidden="true" /> {label}
           </Link>
         ))}

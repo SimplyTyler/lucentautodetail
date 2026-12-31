@@ -27,15 +27,15 @@ export default async function BookPage({ searchParams }) {
   }
 
   return (
-    <main className="schedulePage">
+    <main className="schedulePage" id="top">
       <SiteHeader />
       {days ? (
         <Scheduler key={initialService} initialService={initialService} initialDays={days} preview={preview}
           member={member} vehicles={vehicles} />
       ) : (
-        <div className="chromeShell chromeBand">
+        <div className="shell featureBand">
           <h1>Online booking is temporarily unavailable.</h1>
-          <a className="lineLink" href="tel:+14806754589">Call Lucas at 480-675-4589</a>
+          <a className="textAction" href="tel:+14806754589">Call Lucas at 480-675-4589</a>
         </div>
       )}
       <SiteFooter />

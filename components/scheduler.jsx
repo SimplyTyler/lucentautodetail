@@ -146,7 +146,8 @@ export function Scheduler({ initialDays, initialService, preview, member, vehicl
 
   return (
     <section className="scheduleWrap">
-      <h1 ref={heading} tabIndex={-1}>{done ? (preview ? "Preview complete" : "Request received") : "Book a detail"}</h1>
+      <div className="trackLabel">Lucent scheduling</div>
+      <h1 ref={heading} tabIndex={-1}>{done ? (preview ? "Preview complete" : "Request received") : "Book a detail"}<em>.</em></h1>
       {preview && <p className="previewBanner">Preview only. No booking will be sent. Call <a href="tel:+14806754589">480-675-4589</a> to schedule.</p>}
       {done ? (
         <div className="bookingDone" role="status">
@@ -154,7 +155,7 @@ export function Scheduler({ initialDays, initialService, preview, member, vehicl
           <h2>{selected.title}</h2>
           <p>{dateLabel(date)} &middot; {windowLabel} (Phoenix time)</p>
           {!preview && <p>Lucas will contact you to confirm the price and arrival window. Your appointment is pending until then.</p>}
-          <Link className="silverBtn" href={member ? "/portal" : "/"}>{member ? "Member portal" : "Back home"} <ArrowRight size={18} /></Link>
+          <Link className="sunBtn" href={member ? "/portal" : "/"}>{member ? "Member portal" : "Back home"} <ArrowRight size={18} /></Link>
         </div>
       ) : (
         <form onSubmit={submit}>
@@ -192,6 +193,7 @@ export function Scheduler({ initialDays, initialService, preview, member, vehicl
               </fieldset>
             </div>
             <aside className="bookingSummary">
+              <div className="bookingVisual" data-service={service} />
               <h2>Visit summary</h2>
               <strong>{selected.title}</strong>
               <div aria-live="polite">
@@ -201,7 +203,7 @@ export function Scheduler({ initialDays, initialService, preview, member, vehicl
               </div>
               <p>{service === "ceramic_consultation" ? "This visit is a consultation. Coating is scheduled separately." : "Lucas will confirm your price and arrival window. No payment is due now."}</p>
               {error && !timeStep && <p role="alert">{error}</p>}
-              <button className="silverBtn" type="submit" disabled={!slot || busy}>
+              <button className="sunBtn" type="submit" disabled={!slot || busy}>
                 {busy ? "Sending..." : timeStep ? "Continue" : preview ? "Preview request" : "Request booking"} <ArrowRight size={18} />
               </button>
               {!timeStep && <button type="button" disabled={busy} className="editTime" onClick={() => go("time")}><ArrowLeft size={16} /> Edit service or time</button>}

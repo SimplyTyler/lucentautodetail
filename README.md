@@ -103,3 +103,9 @@ npm start
 ```
 
 The generated automotive imagery lives in `public/lucent-hero-v2.jpg` and `public/lucent-fleet-v2.jpg`.
+
+## Photography
+
+The project gallery in `components/project-gallery.jsx` pairs locally optimized photos and reel covers from [Lucent Auto Detail on Instagram](https://www.instagram.com/lucent.autodetail/) with their original post permalinks and bookable services. Photos under `public/work/` are a curated snapshot, not a live Instagram feed. To add a project, include an optimized image there and add the name, service, post, booking code, and accessible caption to the gallery.
+
+The large Arizona sunset and cockpit banners are generated campaign artwork, separate from the customer project gallery. The Lucent wordmark is from the business card. Both typefaces are served locally with their licenses in `public/`.

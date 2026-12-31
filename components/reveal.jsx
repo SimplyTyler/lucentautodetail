@@ -7,7 +7,8 @@ export function Reveal({ children, className = "", delay = 0 }) {
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return undefined;
+    if (!node || !("IntersectionObserver" in window)) return undefined;
+    node.classList.add("readyToReveal");
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -16,7 +17,7 @@ export function Reveal({ children, className = "", delay = 0 }) {
           observer.unobserve(node);
         }
       },
-      { threshold: 0.14 }
+      { threshold: 0.04 }
     );
 
     observer.observe(node);

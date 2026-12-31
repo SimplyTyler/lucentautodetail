@@ -45,16 +45,15 @@ export function AuthPanel({ initialMode = "login", nextPath = "/portal", preview
         </button>
       </div>
 
-      <div className="authHeading">
-        <span className="kicker">Member access</span>
-        <h1>{mode === "login" ? "Welcome back." : "Your garage starts here."}</h1>
-        <p>{mode === "login" ? "Manage vehicles, visits, and billing from one clean view." : "Create an account, add your vehicles, then choose the right recurring care plan."}</p>
+      <div className="authHeading" key={mode}>
+        <h1>{mode === "login" ? "Welcome back" : "Join Lucent"}<em>.</em></h1>
+        <p>{mode === "login" ? "Sign in to your garage, bookings, and billing." : "Create an account, add your vehicles, then choose the right recurring care plan."}</p>
       </div>
 
       {preview && (
         <div className="previewNotice">
           <LockKeyhole size={17} aria-hidden="true" />
-          Local preview mode is active. Any credentials will open the demo portal.
+          Demo mode. Use sample credentials only.
         </div>
       )}
 

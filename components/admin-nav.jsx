@@ -27,12 +27,12 @@ export function AdminNav({ user }) {
       <Logo compact />
       <nav aria-label="Admin navigation">
         {links.map(([label, href, Icon]) => (
-          <Link className={pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`)) ? "portalNavActive" : ""} href={href} key={label}>
+          <Link className={pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`)) ? "portalNavActive" : ""} href={href} key={label} title={label} aria-current={pathname === href ? "page" : undefined}>
             <Icon size={18} aria-hidden="true" /> {label}
           </Link>
         ))}
       </nav>
-      <Link className="adminPortalLink" href="/portal"><ExternalLink size={16} /> Member portal</Link>
+      <Link className="adminPortalLink" aria-label="Member portal" title="Member portal" href="/portal"><ExternalLink size={16} /> Member portal</Link>
       <div className="sidebarUser">
         <span>{user?.name?.slice(0, 1)?.toUpperCase() || "L"}</span>
         <div><strong>{user?.name || "Lucent operations"}</strong><small>{user?.email || "Admin preview"}</small></div>

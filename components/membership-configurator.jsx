@@ -64,7 +64,7 @@ export function MembershipConfigurator({ initialPlan = "drive", compact = false 
       </div>
 
       <div className="planSummary">
-        <div className="planSummaryCopy">
+        <div className="planSummaryCopy" key={selectedPlan.code}>
           <span className="kicker">{selectedPlan.audience}</span>
           <h3>{selectedPlan.name} membership</h3>
           <p>{selectedPlan.description}</p>
@@ -100,9 +100,9 @@ export function MembershipConfigurator({ initialPlan = "drive", compact = false 
               <Plus size={17} />
             </button>
           </div>
-          <div className="priceTotal">
+          <div className="priceTotal" aria-live="polite">
             <span>Monthly total</span>
-            <strong>{formatMoney(total)}</strong>
+            <strong key={total}>{formatMoney(total)}</strong>
             <small>{selectedPlan.visits}. Billed monthly.</small>
           </div>
           <button className="button buttonDark checkoutButton" type="button" disabled={busy} onClick={startCheckout}>
